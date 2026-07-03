@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTech 2026 | University Tech Exhibition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-dark: #06140e;
+            --bg-card: rgba(10, 31, 23, 0.65);
+            --border-glass: rgba(52, 211, 153, 0.15);
+            --primary: #10b981;      /* Emerald */
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --mint: #34d399;         /* Mint */
+            --sage: #a7f3d0;         /* Sage */
+            --forest: #064e3b;       /* Dark Forest */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --error: #ef4444;
+            --font-main: 'Poppins', sans-serif;
+        }
+
+        /* --- GLOBAL STYLES & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--forest);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Scroll Progress Indicator */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mint), var(--primary));
+            z-index: 1001;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Utility Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff, var(--sage));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Scroll-Reveal Framework */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(6, 20, 14, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(6, 20, 14, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            filter: drop-shadow(0 0 8px var(--primary-glow));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--mint);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0d2e20, var(--bg-dark));
+            padding-top: 80px;
+        }
+
+        /* Abstract Animated Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.3;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--forest);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, var(--primary), var(--bg-dark));
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 40px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, var(--sage), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: white;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        /* --- STATS SECTION --- */
+        #stats {
+            padding: 5rem 0;
+            background: rgba(6, 20, 14, 0.5);
+            border-top: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--mint);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- ABOUT & WHY PARTICIPATE --- */
+        #about {
+            padding: 8rem 0;
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        #timeline {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, var(--bg-dark), rgba(10, 31, 23, 0.4));
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-glass);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: concept;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-dark);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .timeline-content h4 {
+            color: var(--mint);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- REGISTRATION SECTION (FORM & SUMMARY) --- */
+        #registration {
+            padding: 8rem 0;
+            background: radial-gradient(circle at 50% 10%, #0a2419, var(--bg-dark));
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Floating Labels */
+        .form-group label {
+            position: absolute;
+            left: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus ~ label,
+        .form-control:not(:placeholder-shown) ~ label {
+            top: -10px;
+            left: 15px;
+            font-size: 0.8rem;
+            color: var(--mint);
+            background: #092116;
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+
+        /* Dropdown custom look adjustment */
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group .select-arrow {
+            position: absolute;
+            right: 15px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* Real-time fee preview */
+        .fee-preview {
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--sage);
+        }
+
+        .fee-preview span {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* Form Actions Buttons */
+        .form-actions {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        /* Button Ripple Effect Mapping */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleEffect {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Error States & Shake Design */
+        .error-msg {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .invalid .form-control {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.3) !important;
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Loading Screen overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(6, 20, 14, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-glass);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Summary Card Architecture */
+        .summary-card {
+            display: none;
+            margin-top: 3rem;
+            border-color: var(--mint);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .summary-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .checkmark-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            color: var(--mint);
+            animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+            padding-top: 1.5rem;
+        }
+
+        .summary-item label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .summary-item p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .summary-full {
+            grid-column: span 2;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--mint);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- FAQ SECTION --- */
+        #faq {
+            padding: 8rem 0;
+            background: rgba(6, 20, 14, 0.3);
+        }
+
+        .faq-wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            transition: all 0.3s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* --- CONTACT SECTION --- */
+        #contact {
+            padding: 8rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-method .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .map-placeholder {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #030a07;
+            border-top: 1px solid var(--border-glass);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--mint);
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- FLOATING ELEMENTS --- */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        #back-to-top:hover {
+            background: var(--mint);
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .about-layout, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-content h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for structural single-file architecture */
+            .features-grid { grid-template-columns: 1fr; }
+            .form-actions { grid-template-columns: 1fr; }
+            .timeline-container::after { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; text-align: left; }
+            .timeline-item::after { left: 12px; }
+            .left { text-align: left; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .summary-full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    <i class="fa-solid deterioration fa-microchip"></i> NexTech '26
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Event</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#registration">Registration</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="hero-content">
+                <p class="hero-tagline">Annual University Technology Exhibition</p>
+                <h1>Shape The Future Matrix</h1>
+                <p>Showcase your innovations, collaborate with peer tech minds, and win grand recognition at the biggest collegiate technology summit of the year.</p>
+                <a href="#registration" class="cta-btn">Register Team Now</a>
+            </div>
+        </section>
+
+        <section id="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="1000">0</h3>
+                        <p>Participants</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="50">0</h3>
+                        <p>Universities</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="120">0</h3>
+                        <p>Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="20">0</h3>
+                        <p>Tech Categories</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container reveal">
+            <h2 class="section-title">About the Exhibition</h2>
+            <div class="about-layout">
+                <div class="about-text">
+                    <p>NexTech 2026 serves as a hyper-collaborative sandbox for elite university minds to present ground-breaking technological adaptations. Built to spark structural solution architectures, this summit acts as an intersection point between theoretical design frameworks and commercial enterprise needs.</p>
+                    <p>Whether deploying clean-code microservices, training deep neuro-networks, or optimizing high-density edge logic infrastructure, your innovations deserve the ultimate industry grandstand.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-trophy"></i>
+                        <h4>$5,000 Prize Pool</h4>
+                        <p>Elite monetary allowances distributed across top categorization tracks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <h4>Corporate Mentors</h4>
+                        <p>Direct exposure mappings with engineering leads from Fortune 500 startups.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <div class="container reveal">
+                <h2 class="section-title">Event Roadmap</h2>
+                <div class="timeline-container">
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <span>July 01 - Aug 15</span>
+                            <h4>Registration Window</h4>
+                            <p>Teams sign up online and lock down chosen project categorical domains.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <span>September 02</span>
+                            <h4>Project Blueprints Due</h4>
+                            <p>Abstract system architectures and dependency matrix submissions required.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <span>October 10</span>
+                            <h4>Exhibition Main Stage</h4>
+                            <p>Live functional deployment, project demonstrations, and panel interactions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="registration">
+            <div class="container reveal">
+                <h2 class="section-title">Secure Portal Access</h2>
+                
+                <div class="glass-card" id="form-card">
+                    <div class="loading-overlay" id="loading-overlay">
+                        <div class="spinner"></div>
+                        <p>Encrypting Data Packets...</p>
+                    </div>
+
+                    <form id="regForm" novalidate>
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="studentName" class="form-control" placeholder=" " required>
+                                <label>Student Name</label>
+                            </div>
+                            <div class="error-msg" id="name-error"><i class="fa-solid fa-circle-exclamation"></i> Letters only, minimum 3 characters.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" id="emailAddress" class="form-control" placeholder=" " required>
+                                <label>Email Address</label>
+                            </div>
+                            <div class="error-msg" id="email-error"><i class="fa-solid fa-circle-exclamation"></i> Enter a valid structural email address.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <input type="text" id="department" class="form-control" placeholder=" " required>
+                                <label>Department Name</label>
+                            </div>
+                            <div class="error-msg" id="dept-error"><i class="fa-solid fa-circle-exclamation"></i> Department descriptor field cannot be empty.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <select id="eventCategory" class="form-control" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                    <option value="Robotics">Robotics</option>
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="Mobile App Development">Mobile App Development</option>
+                                    <option value="Cyber Security">Cyber Security</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="IoT & Embedded Systems">IoT & Embedded Systems</option>
+                                    <option value="Game Development">Game Development</option>
+                                    <option value="Cloud Computing">Cloud Computing</option>
+                                    <option value="UI/UX Design">UI/UX Design</option>
+                                </select>
+                                <label>Event Category</label>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+                            <div class="error-msg" id="category-error"><i class="fa-solid fa-circle-exclamation"></i> Please select a technology category focus track.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-users"></i>
+                                <input type="number" id="teamMembers" class="form-control" min="1" max="5" placeholder=" " required value="1">
+                                <label>Number of Team Members</label>
+                            </div>
+                            <div class="error-msg" id="team-error"><i class="fa-solid fa-circle-exclamation"></i> Limits constraint violated: Enter a size metric between 1 and 5.</div>
+                        </div>
+
+                        <div class="fee-preview">
+                            Estimated Allocation Fee: <span id="live-fee">$100</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Process Registration</button>
+                            <button type="button" id="resetBtn" class="btn btn-secondary">Reset Matrix</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="glass-card summary-card" id="summary-card">
+                    <div class="summary-header">
+                        <div class="checkmark-circle">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3>Authentication Success</h3>
+                        <p style="color: var(--text-muted); font-size:0.9rem;">Registration Token Assigned Successfully</p>
+                    </div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <label>Unique ID</label>
+                            <p id="sum-id" style="color: var(--mint); font-weight: 700;"></p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Status</label>
+                            <p><span class="status-badge">Successfully Registered</span></p>
+                        </div>
+                        <div class="summary-item summary-full">
+                            <label>Registrant Name</label>
+                            <p id="sum-name"></p>
+                        </div>
+                        <div class="summary-item summary-full">
+                            <label>Secure Email</label>
+                            <p id="sum-email"></p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Department</label>
+                            <p id="sum-dept"></p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Track Chosen</label>
+                            <p id="sum-cat"></p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Roster Count</label>
+                            <p id="sum-team"></p>
+                        </div>
+                        <div class="summary-item">
+                            <label>Assigned Fee</label>
+                            <p id="sum-fee" style="font-weight: 600; color: #fff;"></p>
+                        </div>
+                        <div class="summary-item summary-full">
+                            <label>Timestamp Verified</label>
+                            <p id="sum-time"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container reveal">
+                <h2 class="section-title">Frequently Answered Frameworks</h2>
+                <div class="faq-wrapper">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can an external student outside the university apply?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, this particular summit is specifically localized for active, registered internal college students holding verified institutional credentials.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What does the baseline registration fee cover?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The standard transaction covers local server stack environments, exhibition stall spaces, computing nodes, resource packs, and commemorative certification metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container reveal">
+                <h2 class="section-title">Connect Network</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-method">
+                            <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>Exhibition Complex Axis</h4>
+                                <p style="color:var(--text-muted);">Engineering Block, Innovation Campus, Ste 100</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4>Operations Helpline</h4>
+                                <p style="color:var(--text-muted);">+1 (555) 019-2831</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <p>Geospatial Navigation Placeholder Mapping Matrix</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2026 NexTech Exhibition Central Registry Systems. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Elements Variable Registry Mapping
+            const header = document.getElementById('header');
+            const scrollProgress = document.getElementById('scroll-progress');
+            const backToTop = document.getElementById('back-to-top');
+            const regForm = document.getElementById('regForm');
+            const teamInput = document.getElementById('teamMembers');
+            const liveFeeDisplay = document.getElementById('live-fee');
+            const loadingOverlay = document.getElementById('loading-overlay');
+            const formCard = document.getElementById('form-card');
+            const summaryCard = document.getElementById('summary-card');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // --- SCROLL MATRIX BEHAVIORS ---
+            window.addEventListener('scroll', () => {
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (window.pageYOffset / totalHeight) * 100;
+                scrollProgress.style.width = progress + '%';
+
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                    backToTop.style.display = 'flex';
+                } else {
+                    header.classList.remove('scrolled');
+                    backToTop.style.display = 'none';
+                }
+                revealOnScroll();
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Scroll Reveal Activation Engine
+            const reveals = document.querySelectorAll('.reveal');
+            function revealOnScroll() {
+                reveals.forEach(reveal => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }
+            revealOnScroll(); // Trigger immediate baseline visibility checks
+
+            // --- ANIMATED COUNTERS ---
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+
+                const updateCount = () => {
+                    const current = +counter.innerText;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + increment);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target + "+";
+                    }
+                };
+                updateCount();
+            });
+
+            // --- ACCORDION FAQ CONTROLS ---
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.addEventListener('click', () => {
+                    const parent = item.parentElement;
+                    parent.classList.toggle('active');
+                });
+            });
+
+            // --- BUTTON RIPPLE INJECTIONS ---
+            const buttons = document.querySelectorAll('.btn, .cta-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    let x = e.clientX - e.target.getBoundingClientRect().left;
+                    let y = e.clientY - e.target.getBoundingClientRect().top;
+                    let ripples = document.createElement('span');
+                    ripples.classList.add('ripple');
+                    ripples.style.left = x + 'px';
+                    ripples.style.top = y + 'px';
+                    this.appendChild(ripples);
+                    setTimeout(() => { ripples.remove() }, 600);
+                });
+            });
+
+            // --- FEE LOGIC ARITHMETIC CONTROLLER ---
+            function calculateFee(members) {
+                const baseFee = 100;
+                if (!members || members < 1) return baseFee;
+                return baseFee + ((parseInt(members) - 1) * 25);
+            }
+
+            teamInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if(val >= 1 && val <= 5) {
+                    liveFeeDisplay.innerText = '$' + calculateFee(val);
+                } else {
+                    liveFeeDisplay.innerText = '$---';
+                }
+            });
+
+            // --- FORM DATA VALIDATION SCHEMATICS ---
+            function validateField(field, condition, errorEl) {
+                if (!condition) {
+                    field.parentElement.parentElement.classList.add('invalid');
+                    errorEl.style.display = 'flex';
+                    return false;
+                } else {
+                    field.parentElement.parentElement.classList.remove('invalid');
+                    errorEl.style.display = 'none';
+                    return true;
+                }
+            }
+
+            // Real-Time Clean Typing Clear Errors hooks
+            const fields = [
+                { el: document.getElementById('studentName'), check: () => /^[A-Za-z\s]{3,}$/.test(document.getElementById('studentName').value), err: document.getElementById('name-error') },
+                { el: document.getElementById('emailAddress'), check: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('emailAddress').value), err: document.getElementById('email-error') },
+                { el: document.getElementById('department'), check: () => document.getElementById('department').value.trim() !== "", err: document.getElementById('dept-error') },
+                { el: document.getElementById('eventCategory'), check: () => document.getElementById('eventCategory').value !== "", err: document.getElementById('category-error') },
+                { el: document.getElementById('teamMembers'), check: () => document.getElementById('teamMembers').value >= 1 && document.getElementById('teamMembers').value <= 5, err: document.getElementById('team-error') }
+            ];
+
+            fields.forEach(item => {
+                ['input', 'change'].forEach(evt => {
+                    item.el.addEventListener(evt, () => {
+                        if(item.check()) {
+                            item.el.parentElement.parentElement.classList.remove('invalid');
+                            item.err.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Submit Processing Logic Action Loop
+            regForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isAllValid = true;
+
+                fields.forEach(item => {
+                    const valid = validateField(item.el, item.check(), item.err);
+                    if(!valid) isAllValid = false;
+                });
+
+                if(!isAllValid) {
+                    formCard.classList.add('shake');
+                    setTimeout(() => formCard.classList.remove('shake'), 400);
+                    return;
+                }
+
+                // If Validated, Initialize Pipeline Delay Animation Screen
+                loadingOverlay.style.display = 'flex';
+                
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                    
+                    // Compile Data Strings out to Display Summary Matrix Block
+                    document.getElementById('sum-id').innerText = 'NT-' + Math.floor(100000 + Math.random() * 900000);
+                    document.getElementById('sum-name').innerText = document.getElementById('studentName').value;
+                    document.getElementById('sum-email').innerText = document.getElementById('emailAddress').value;
+                    document.getElementById('sum-dept').innerText = document.getElementById('department').value;
+                    document.getElementById('sum-cat').innerText = document.getElementById('eventCategory').value;
+                    document.getElementById('sum-team').innerText = document.getElementById('teamMembers').value;
+                    document.getElementById('sum-fee').innerText = '$' + calculateFee(document.getElementById('teamMembers').value);
+                    
+                    const now = new Date();
+                    document.getElementById('sum-time').innerText = now.toLocaleString();
+
+                    // UI state transitions toggles
+                    summaryCard.style.display = 'block';
+                    summaryCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 2000);
+            });
+
+            // System Reset Clear Processing Actions
+            resetBtn.addEventListener('click', () => {
+                regForm.reset();
+                fields.forEach(item => {
+                    item.el.parentElement.parentElement.classList.remove('invalid');
+                    item.err.style.display = 'none';
+                });
+                liveFeeDisplay.innerText = '$100';
+                summaryCard.style.display = 'none';
+                window.scrollTo({ top: document.getElementById('registration').offsetTop, behavior: 'smooth' });
+            });
+
+        });
+    </script>
+</body>
+</html>
